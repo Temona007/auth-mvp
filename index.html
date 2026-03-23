@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DEVICEBOUND™ — Device-Bound Authorization</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="app" class="app">
+    <!-- Scan / Landing View -->
+    <main id="view-scan" class="view active">
+      <header class="header">
+        <div class="logo">
+          <span class="logo-icon">◈</span>
+          <span class="logo-text">DEVICEBOUND™</span>
+        </div>
+        <a href="/verify.html" class="verify-link">Verify Pass</a>
+      </header>
+      <div class="scan-content">
+        <div class="scan-card">
+          <div class="scan-icon" id="scan-icon">⎘</div>
+          <h1>Scan to Sign</h1>
+          <p>Scan the QR code or enter agreement ID to begin</p>
+          <div class="input-group">
+            <input type="text" id="agreement-id" placeholder="Agreement ID (e.g. NDA-001)" autocomplete="off">
+            <button type="button" id="btn-load" class="btn btn-primary">Load Agreement</button>
+          </div>
+          <p class="scan-demo">Demo IDs: <a href="#agreement/NDA-001">NDA-001</a>, <a href="#agreement/EVENT-002">EVENT-002</a>, <a href="#agreement/CONSENT-003">CONSENT-003</a></p>
+        </div>
+      </div>
+    </main>
+
+    <!-- Agreement Summary View -->
+    <main id="view-agreement" class="view">
+      <header class="header compact">
+        <button type="button" class="btn-back" id="back-from-agreement" aria-label="Back">←</button>
+        <div class="logo-small">DEVICEBOUND™</div>
+      </header>
+      <div class="agreement-content">
+        <div class="agreement-card">
+          <div class="agreement-badge" id="agreement-type">NDA</div>
+          <h1 id="agreement-title">Agreement Title</h1>
+          <p id="agreement-summary" class="agreement-summary">Summary will load here...</p>
+          <div class="agreement-meta">
+            <span id="agreement-date">—</span>
+            <span id="agreement-id-display">—</span>
+          </div>
+          <button type="button" id="btn-sign" class="btn btn-primary btn-lg">
+            <span class="btn-icon">✱</span> Sign with Biometrics
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Biometric Auth View -->
+    <main id="view-biometric" class="view">
+      <div class="biometric-content">
+        <div class="biometric-circle" id="biometric-circle">
+          <div class="biometric-inner">
+            <span class="biometric-icon" id="biometric-icon">👤</span>
+          </div>
+        </div>
+        <h2 id="biometric-status">Authenticating...</h2>
+        <p id="biometric-hint">Use Face ID, Touch ID, or device biometrics</p>
+      </div>
+    </main>
+
+    <!-- Pass View -->
+    <main id="view-pass" class="view">
+      <header class="header compact">
+        <button type="button" class="btn-back" id="back-from-pass" aria-label="Back">←</button>
+        <div class="logo-small">DEVICEBOUND™</div>
+      </header>
+      <div class="pass-content">
+        <div class="pass-card">
+          <div class="pass-badge">✓ Verified</div>
+          <h1>Access Granted</h1>
+          <p id="pass-agreement-name">Agreement signed successfully</p>
+          <div class="qr-container" id="qr-container"></div>
+          <p class="pass-token-label">Verification Token</p>
+          <code id="pass-token" class="pass-token">—</code>
+        </div>
+      </div>
+    </main>
+
+    <!-- Verifier View -->
+    <main id="view-verify" class="view">
+      <header class="header compact">
+        <a href="#" class="logo-small" id="verify-home">DEVICEBOUND™</a>
+      </header>
+      <div class="verify-content">
+        <div class="verify-card">
+          <h1>Verify Pass</h1>
+          <p>Scan QR or enter token to validate</p>
+          <div class="input-group">
+            <input type="text" id="verify-token" placeholder="Paste verification token" autocomplete="off">
+            <button type="button" id="btn-verify" class="btn btn-primary">Verify</button>
+          </div>
+          <div id="verify-result" class="verify-result hidden">
+            <div id="verify-icon" class="verify-icon"></div>
+            <p id="verify-message"></p>
+            <div id="verify-details" class="verify-details"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" crossorigin="anonymous"></script>
+  <script src="js/demo-data.js"></script>
+  <script src="js/crypto.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
